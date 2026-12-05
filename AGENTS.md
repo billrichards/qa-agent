@@ -154,7 +154,7 @@ Key settings:
 
 ### Optional Dependencies
 
-- weasyprint>=60.0 (PDF output support — install with `pip install "qa-agent[pdf]"`)
-- flask>=3.0, markdown>=3.5, nh3>=0.2.15 (web UI — install with `pip install "qa-agent[web]"`)
+- weasyprint>=70.0 (PDF output support — install with `pip install "qa-agent[pdf]"`)
+- flask>=3.1.3, markdown>=3.8.1, nh3>=0.2.15 (web UI — install with `pip install "qa-agent[web]"`)
 
 > **Note:** Agentic testing (`--instructions`) uses Python's built-in `urllib` — no third-party AI packages required.

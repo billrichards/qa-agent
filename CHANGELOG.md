@@ -16,6 +16,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
+### Security
+
+- Raised minimum versions of optional and dev dependencies so installs cannot resolve to releases with known vulnerabilities:
+  - `weasyprint>=70.0` (was `>=60.0`), `[pdf]` extra
+  - `flask>=3.1.3` (was `>=3.0`) and `markdown>=3.8.1` (was `>=3.5`), `[web]` extra
+  - `pytest>=9.0.3` (was `>=8.0.0`) and `black>=26.10.1` (was `>=23.0.0`), `[dev]` extra
+  - Build backend: `setuptools>=84.1.0`, `wheel>=0.46.2`
+
+### Changed
+
+- Package metadata uses an SPDX license expression (`license = "MIT"`, `license-files`) in place of the deprecated license table and classifier.
+- CI/release workflows: `actions/checkout@v7`, `actions/setup-python@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`, `softprops/action-gh-release@v3` (Node 24 runtime; Node 20 is deprecated on GitHub runners).
+
+### Fixed
+
+- Clean-install CI job now quotes `"flask>=3.1.3"`; the unquoted `flask>=3.0` was parsed by the shell as an output redirect.
+
 ## [0.3.0] - 2026-06-13
 
 ### Added
