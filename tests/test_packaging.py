@@ -97,6 +97,13 @@ class TestPackagingBuild:
                 f"{path!r} missing from wheel.  Wheel contents sample: {names[:15]}"
             )
 
+    def test_wheel_contains_only_qa_agent_package(self, wheel_path):
+        """The wheel must not ship stray top-level packages such as ``tests``."""
+        with zipfile.ZipFile(wheel_path) as zf:
+            top_level = {n.split("/", 1)[0] for n in zf.namelist()}
+        stray = {t for t in top_level if t != "qa_agent" and not t.endswith(".dist-info")}
+        assert not stray, f"Unexpected top-level entries in wheel: {sorted(stray)}"
+
     def test_wheel_contains_web_templates(self, wheel_path):
         """HTML templates must be bundled inside the wheel."""
         with zipfile.ZipFile(wheel_path) as zf:

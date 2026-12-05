@@ -64,6 +64,7 @@ Changelog = "https://github.com/billrichards/qa-agent/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["qa_agent*"]
 
 [tool.setuptools.package-data]
 "qa_agent.web" = ["templates/*.html", "static/*"]

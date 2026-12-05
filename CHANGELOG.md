@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The wheel no longer installs the repository's `tests/` directory as a top-level `tests` package in `site-packages` (package discovery is now limited to `qa_agent*`). The sdist still includes the tests.
 - Clean-install CI job now quotes `"flask>=3.1.3"`; the unquoted `flask>=3.0` was parsed by the shell as an output redirect.
 
 ## [0.3.0] - 2026-06-13
